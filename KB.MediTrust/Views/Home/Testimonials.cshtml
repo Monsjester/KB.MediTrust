@@ -1,0 +1,134 @@
+﻿@model TestimonialVM
+
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+}
+
+@if(Model.FirstSection != null && Model.FirstSection?.Count() > 0){
+
+ <!-- Featured Testimonials Section -->
+<section id="featured-testimonials" class="featured-testimonials section light-background">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="testimonials-slider swiper init-swiper">
+            <script type="application/json" class="swiper-config">
+                {
+                  "slidesPerView": 1,
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "navigation": {
+                    "nextEl": ".swiper-button-next",
+                    "prevEl": ".swiper-button-prev"
+                  }
+                }
+            </script>
+
+            <div class="swiper-wrapper">
+
+                @foreach (var item in Model.FirstSection)
+                {
+                    <div class="swiper-slide">
+                        <div class="testimonial-item">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <h2>@item.Title</h2>
+                                    <p>
+                                        @item.Description
+                                    </p>
+                                    <div class="profile d-flex align-items-center">
+                                        <img src="@item.AuthorImageUrl" class="profile-img" alt="@item.Author">
+                                        <div class="profile-info">
+                                            <h3>@item.Author</h3>
+                                            <span>@item.AuthorJob</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 d-none d-lg-block">
+                                    <div class="featured-img-wrapper">
+                                        <img src="@item.AuthorImageUrl" class="featured-img" alt="@item.Author">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- End Testimonial Item -->
+                }
+
+            </div>
+
+            <div class="swiper-navigation w-100 d-flex align-items-center justify-content-center">
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section><!-- /Featured Testimonials Section -->
+
+}
+
+
+@if (Model.SecondSection != null && Model.SecondSection?.Count() > 0)
+{
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row g-4">
+
+                @{
+                    short aosDelay = 100;
+                }
+
+                @foreach (var item in Model.SecondSection)
+                {
+                    <!-- Testimonial Item 1 -->
+                    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="@aosDelay">
+                        <div class="testimonial-item">
+                            <div class="stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p>@item.Description</p>
+                            <div class="testimonial-footer">
+                                <div class="testimonial-author">
+                                    <img src="@item.AuthorImageUrl" alt="@item.Author" class="img-fluid rounded-circle" loading="lazy">
+                                    <div>
+                                        <h5>@item.Author</h5>
+                                        <span>@item.AuthorJob</span>
+                                    </div>
+                                </div>
+                                <div class="quote-icon">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- End Testimonial Item -->
+
+
+                    aosDelay += 100;
+                }
+
+            </div>
+
+        </div>
+
+    </section><!-- /Testimonials Section -->
+
+}

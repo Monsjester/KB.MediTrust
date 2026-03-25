@@ -1,0 +1,77 @@
+﻿@model EmergencyItem
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Acil durum kartı düzenle</h5>
+            </div>
+            <div class="card-body">
+
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    @Html.HiddenFor(x=>x.Id)
+                    @Html.HiddenFor(x=>x.PageId)
+
+                    <div class="mb-6">
+                        <label asp-for="IconClass" class="form-label"></label>
+                        <input asp-for="IconClass" class="form-control" type="text" />
+                        <span asp-validation-for="IconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" type="text" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Line2Icon" class="form-label"></label>
+                        <input asp-for="Line2Icon" class="form-control" type="text" />
+                        <span asp-validation-for="Line2Icon" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6 form-check">
+                        <label asp-for="ShowLine2Icon" class="form-label"></label>
+                        <input asp-for="ShowLine2Icon" class="form-check-input" type="checkbox" />
+                        <span asp-validation-for="ShowLine2Icon" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Line2Content" class="form-label"></label>
+                        <input asp-for="Line2Content" class="form-control" type="text" />
+                        <span asp-validation-for="Line2Content" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Line3Content" class="form-label"></label>
+                        <input asp-for="Line3Content" class="form-control" type="text" />
+                        <span asp-validation-for="Line3Content" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="ButtonTitle" class="form-label"></label>
+                        <input asp-for="ButtonTitle" class="form-control" type="text" />
+                        <span asp-validation-for="ButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="ButtonUrl" class="form-label"></label>
+                        <input asp-for="ButtonUrl" class="form-control" type="text" />
+                        <span asp-validation-for="ButtonUrl" class="text-danger"></span>
+                    </div>
+
+
+                    <div class="mb-6">
+                        <a class="btn btn-secondary" asp-action="Index">Geri</a>
+                        <button type="submit" class="btn btn-primary" style="float:right;">Kaydet</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

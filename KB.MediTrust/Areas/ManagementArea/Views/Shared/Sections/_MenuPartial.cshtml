@@ -1,0 +1,208 @@
+﻿@{
+	var title = ViewData["Title"] as string ?? "Admin";
+	string? path = Context.Request.Path.Value?.ToLowerInvariant();
+}
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+	<div class="app-brand demo">
+		<a href="/" class="app-brand-link">
+			<span class="app-brand-logo demo">
+				<span class="text-primary">
+					<img width="175" src="~/admin/logo/logo-dark.png" alt="Piksel Akademi" />
+				</span>
+			</span>
+		</a>
+
+		<a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+			<i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+		</a>
+	</div>
+
+	<div class="menu-divider mt-0"></div>
+
+	<div class="menu-inner-shadow"></div>
+
+	<ul class="menu-inner py-1">
+
+		<li class="menu-header small text-uppercase">
+			<span class="menu-header-text">Site Yönetimi</span>
+		</li>
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="HomePages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-category-alt"></i>
+				<div class="text-truncate" data-i18n="Anasayfa">Anasayfa</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="AboutPages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-book-bookmark"></i>
+				<div class="text-truncate" data-i18n="Hakkımızda Sayfası">Hakkımızda Sayfası</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Appointments" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Randevu Sayfası">Randevu Sayfası</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="ContactPages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="İletişim Sayfası">İletişim Sayfası</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="FaqPages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="SSS Sayfası">SSS Sayfası</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="ServicePages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Hizmetlerimiz Sayfası">Hizmetlerimiz Sayfası</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="AppointmentMessages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Randevular">Randevular</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="ContactMessages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="İletişim Mesajları">İletişim Mesajları</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="AppointmentProcessItems" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Randevu Süreçleri">Randevu Süreçleri</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="CAItems" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="CA Öğeleri">CA Öğeleri</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Certifications" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Sertifikalar">Sertifikalar</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Departments" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Departmanlar">Departmanlar</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Doctors" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Doktorlar">Doktorlar</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="EmergencyItems" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Emergency Items">Emergency Items</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="EmergencyQAItems" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Emergency QA Items">Emergency QA Items</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Faqs" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="SSS">SSS</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="GalleryImages" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Resimler">Resimler</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="ImageCategories" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Resim Kategorileri">Resim Kategorileri</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="ServiceCategories" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Hizmet Kategorileri">Hizmet Kategorileri</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Services" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Hizmetler">Hizmetler</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="ServiceCards" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Hizmet Kartları">Hizmet Kartları</div>
+			</a>
+		</li>
+
+		<li class="menu-item">
+			<a asp-area="ManagementArea" asp-controller="Testimonials" asp-action="Index"
+			   class="menu-link">
+				<i class="menu-icon tf-icons bx bx-calendar-plus"></i>
+				<div class="text-truncate" data-i18n="Geri Bildirim">Geri Bildirimler</div>
+			</a>
+		</li>
+
+
+	</ul>
+</aside>

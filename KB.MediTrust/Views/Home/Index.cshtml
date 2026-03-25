@@ -1,0 +1,502 @@
+﻿@model HomePageVM
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+}
+
+
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background">
+    <div class="container-fluid p-0">
+        <div class="hero-wrapper">
+            <div class="hero-image">
+                <img src="@Model.Page?.BannerImageUrl" class="img-fluid">
+            </div>
+
+            <div class="hero-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-7 col-md-10" data-aos="fade-right" data-aos-delay="100">
+                            <div class="content-box">
+                                <span class="badge-accent" data-aos="fade-up" data-aos-delay="150">@Model.Page?.BannerUpperTitle</span>
+                                <h1 data-aos="fade-up" data-aos-delay="200">@Model.Page?.BannerTitle</h1>
+                                <p data-aos="fade-up" data-aos-delay="250">@Model.Page?.BannerDescription</p>
+
+                                <div class="cta-group" data-aos="fade-up" data-aos-delay="300">
+                                    <a href="@Model.Page?.BannerLeftButtonUrl" class="btn btn-primary">@Model.Page?.BannerLeftButtonTitle</a>
+                                    <a href="@Model.Page?.BannerRightButtonUrl" class="btn btn-outline">@Model.Page?.BannerRightButtonTitle</a>
+                                </div>
+
+                                <div class="info-badges" data-aos="fade-up" data-aos-delay="350">
+                                    <div class="badge-item">
+                                        <i class="bi @(Model.Page?.BannerEmergencyLineIconClass)"></i>
+                                        <div class="badge-content">
+                                            <span>@Model.Page?.BannerEmergencyLineTitle</span>
+                                            <strong>@Model.Page?.BannerEmergencyLinePhone</strong>
+                                        </div>
+                                    </div>
+                                    <div class="badge-item">
+                                        <i class="bi @Model.Page?.BannerWorkingHoursIconClass"></i>
+                                        <div class="badge-content">
+                                            <span>@Model.Page?.BannerWorkingHoursTitle</span>
+                                            <strong>@Model.Page?.BannerWorkingHoursDescription</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="features-wrapper">
+                        <div class="row gy-4">
+
+                            <div class="col-lg-4">
+                                <div class="feature-item" data-aos="fade-up" data-aos-delay="450">
+                                    <div class="feature-icon">
+                                        <i class="bi @(@Model.Page?.BannerFeature1IconClass)"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>@Model.Page?.BannerFeature1Title</h3>
+                                        <p>@Model.Page?.BannerFeature1Description</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                                    <div class="feature-icon">
+                                        <i class="bi @Model.Page?.BannerFeature2IconClass"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>@Model.Page?.BannerFeature2Title</h3>
+                                        <p>@Model.Page?.BannerFeature2Description</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="feature-item" data-aos="fade-up" data-aos-delay="550">
+                                    <div class="feature-icon">
+                                        <i class="bi @Model.Page?.BannerFeature3IconClass"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>@Model.Page?.BannerFeature3Title</h3>
+                                        <p>@Model.Page?.BannerFeature3Description</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- /Hero Section -->
+<!-- Home About Section -->
+<section id="home-about" class="home-about section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5 align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                <div class="about-image">
+                    <img src="@Model.Page?.AboutImageUrl"  class="img-fluid rounded-3 mb-4">
+                    <div class="experience-badge">
+                        <span class="years">@Model.Page?.AboutExperienceYear</span>
+                        <span class="text">@Model.Page?.AboutExperienceTitle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                <div class="about-content">
+                    <h2>@Model.Page?.AboutTitle</h2>
+                    <p @Model.Page?.AboutDescription</p>
+
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="feature-item">
+                                <div class="icon">
+                                    <i class="bi @(@Model.Page?.AboutLeftCardIconClass)"></i>
+                                </div>
+                                <h4>@Model.Page?.AboutLeftCardTitle</h4>
+                                <p>@Model.Page?.AboutLeftCardDescription</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+                            <div class="feature-item">
+                                <div class="icon">
+                                    <i class="bi @(@Model.Page?.AboutRightCardIconClass)"></i>
+                                </div>
+                                <h4>@Model.Page?.AboutRightCardTitle</h4>
+                                <p>@Model.Page?.AboutRightCardDescription</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-wrapper mt-4">
+                        <a href="@Model.Page?.AboutLeftButtonUrl" class="btn btn-primary">@Model.Page?.AboutLeftButtonTitle</a>
+                        <a href="@Model.Page?.AboutRightButtonUrl" class="btn btn-outline">@Model.Page?.AboutRightButtonTitle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 pt-4 certifications-row" data-aos="fade-up" data-aos-delay="600">
+            <div class="col-12 text-center mb-4">
+                <h4 class="certification-title">@Model.Page?.AccreditionTitle</h4>
+            </div>
+            <div class="col-12">
+                <div class="certifications">
+
+                    @foreach(var item in Model.Certifications)
+                    {
+                      <div class="certification-item" data-aos="zoom-in" >
+                          <img src="@item.ImageUrl" alt="@item.ImageAlt">
+                      </div>
+                    }
+
+                   
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Home About Section -->
+<!-- Featured Departments Section -->
+<section id="featured-departments" class="featured-departments section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>@Model.Page?.DepartmentsTitle</h2>
+        <p>@Model.Page?.DepartmentsDescription</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            @foreach(var item in Model.Departments)
+            {
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" >
+                    <div class="department-card">
+                        <div class="department-image">
+                            <img src="@item.ImageUrl" alt="@item.ImageAlt" class="img-fluid">
+                        </div>
+                        <div class="department-content">
+                            <div class="department-icon">
+                                <i class="fas @item.IconClass"></i>
+                            </div>
+                            <h3>@item.Title</h3>
+                            <p>@item.Description</p>
+                            <a asp-controller="Home" asp-action="DepartmentDetail" asp-route-id="@item.Id" class="btn-learn-more">
+                                <span>@item.ButtonTitle</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- End Department Card -->
+            }
+
+           
+
+    
+        </div>
+
+    </div>
+
+</section><!-- /Featured Departments Section -->
+<!-- Featured Services Section -->
+<section id="featured-services" class="featured-services section light-background">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>@Model.Page?.ServicesTitle</h2>
+        <p>@Model.Page?.ServicesDescription</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+            @foreach(var item in Model.Services)
+            {
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas @item.IconClass"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>@item.Title</h3>
+                            <p>@item.Description</p>
+                            <ul class="service-features">
+                                @{
+                                    string[] benefits = item.Benefits.Split("#") ?? new string[0];
+                                }
+                                @foreach (var benefit in benefits.Where(x=>!string.IsNullOrWhiteSpace(x)).ToList())
+                                {
+                                    <li><i class="fas fa-check-circle"></i>@benefit</li>
+                                }
+                         
+                            </ul>
+                            <a asp-controller="Home" asp-action="ServiceDetail" asp-route-id="@item.Id" class="service-btn">
+                                Learn More
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- End Service Card -->
+            }
+           
+
+         
+        </div>
+
+    </div>
+
+</section><!-- /Featured Services Section -->
+<!-- Find A Doctor Section -->
+<section id="find-a-doctor" class="find-a-doctor section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>@Model.Page?.DoctorsTitle</h2>
+        <p>@Model.Page?.DoctorsDescription</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row" data-aos="fade-up" data-aos-delay="400">
+           
+            @foreach(var item in Model.Doctors)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="doctor-card">
+                        <div class="doctor-image">
+                            <img src="@item.ImageUrl" alt="@item.FullName" class="img-fluid">
+                        </div>
+                        <div class="doctor-info">
+                            <h5>@item.FullName</h5>
+                            <p class="specialty">@item.Specialization</p>
+                            <p class="experience">@item.Experience</p>
+
+                            <div class="appointment-actions">
+                                <a href="@item.ButtonUrl" class="btn btn-outline-primary btn-sm">@item.ButtonTitle</a>
+                                <a asp-controller="Home" asp-action="Appointment" class="btn btn-primary btn-sm">Book Appointment</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- End Doctor Card -->
+            }
+            
+            
+
+          
+        </div>
+
+    </div>
+
+</section><!-- /Find A Doctor Section -->
+<!-- Call To Action Section -->
+<section id="call-to-action" class="call-to-action section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 data-aos="fade-up" data-aos-delay="200">@Model.Page?.CATitle</h2>
+                <p data-aos="fade-up" data-aos-delay="250">@Model.Page?.CADescription</p>
+
+                <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
+                    <a href="@Model.Page?.CALeftButtonUrl" class="btn-primary">@Model.Page?.CALeftButtonTitle</a>
+                    <a href="@Model.Page?.CARightButtonUrl" class="btn-secondary">@Model.Page?.CARightButtonTitle</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row features-row" data-aos="fade-up" data-aos-delay="400">
+
+            @foreach(var item in Model.Page?.CAItems)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <i class="bi @(item.IconClass)"></i>
+                        </div>
+                        <h5>@item.Title</h5>
+                        <p>@item.Description</p>
+                        <a href="@item.ButtonUrl" class="feature-link">
+                            <span>@item.ButtonTitle</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+         
+
+           
+
+        </div>
+
+        <div class="emergency-alert" data-aos="zoom-in" data-aos-delay="500">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="emergency-content">
+                        <div class="emergency-icon">
+                            <i class="bi @(Model.Page?.ELIconClass)"></i>
+                        </div>
+                        <div class="emergency-text">
+                            <h4>@Model.Page?.ELTitle</h4>
+                            <p>@Model.Page?.ELDescription</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-end">
+                    <a href="@Model.Page?.ELButtonUrl" class="emergency-btn">
+                        <i class="bi bi-telephone-fill"></i>
+                        @Model.Page?.ELButtonTitle
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Call To Action Section -->
+<!-- Emergency Info Section -->
+<section id="emergency-info" class="emergency-info section">
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>@Model.Page?.EmergencyTitle</h2>
+        <p>@Model.Page?.EmergencyDescription</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+            <div class="col-lg-8 col-md-10 mx-auto">
+
+                <!-- Emergency Alert Banner -->
+                <div class="emergency-alert" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="alert-icon">
+                        <i class="bi @(Model.Page?.EmergencyAlertIconClass)"></i>
+                    </div>
+                    <div class="alert-content">
+                        <h3>@Model.Page?.EmergencyAlertTitle</h3>
+                        <p>@Model.Page?.EmergencyAlertDescription</p>
+                    </div>
+                    <div class="alert-action">
+                        <a href="@Model.Page?.EmergencyAlertButtonUrl" class="btn btn-emergency">
+                            <i class="bi bi-telephone-fill"></i>
+                            @Model.Page?.EmergencyAlertButtonTitle
+                        </a>
+                    </div>
+                </div><!-- End Emergency Alert -->
+
+                <!-- Emergency Contact Grid -->
+                <div class="row emergency-contacts" data-aos="fade-up" data-aos-delay="200">
+
+                    @foreach(var item in Model.Page?.EmergencyItems)
+                    {
+                        <div class="col-md-6 mb-4">
+                            <div class="contact-card urgent">
+                                <div class="card-icon">
+                                    <i class="bi @(item.IconClass)"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h4>@item.Title</h4>
+                                    <p class="contact-info">
+                                            <i class="bi bi-telephone"></i>
+                                        <span>@item.Phone</span>
+                                    </p>
+                                    <p class="address">
+                                        @if (item.ShowLine2Icon)
+                                        {
+                                            <i class="bi @(item.Line2Icon)"></i>
+                                        }
+                                        @item.Line2Content
+                                    </p>
+                                    <p class="hours">@item.Line3Content</p>
+                                </div>
+                                <div class="card-action">
+                                    <a href="@item.ButtonUrl" class="btn btn-contact">@item.ButtonTitle</a>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- End Emergency Room Card -->
+                    }
+                   
+
+                 
+                </div><!-- End Emergency Contacts -->
+                <!-- Quick Actions -->
+                <div class="quick-actions" data-aos="fade-up" data-aos-delay="300">
+                    <h4>@Model.Page?.EmergencyQuickActionsTitle</h4>
+                    <div class="row">
+                        @foreach(var item in Model.Page?.EmergencyQAItems)
+                        {
+                            <div class="col-sm-6 col-lg-3">
+                                <a href="@item.LinkUrl" class="action-link">
+                                    <i class="bi @(item.IconClass)"></i>
+                                    <span>@item.Title</span>
+                                </a>
+                            </div>
+                        }
+                       
+                       
+                    </div>
+                </div><!-- End Quick Actions -->
+                <!-- Emergency Preparation Tips -->
+                <div class="emergency-tips" data-aos="fade-up" data-aos-delay="400">
+                    <h4>@Model.Page?.EmergencyTipsTitle</h4>
+                    <div class="row">
+                        @{
+                            string[] tips = Model.Page?.EmergencyTips?.Split(",") ?? new string[0];
+                            int left = 0;
+                            if (tips.Length % 2 == 0)
+                                left = tips.Length / 2;
+                            else
+                                left = (tips.Length / 2) + 1;
+                        }
+                        <div class="col-md-6">
+                            <ul class="emergency-list">
+                                @for(int i = 0; i< left; i++)
+                                {
+                                    <li><i class="bi bi-check-circle"></i>@tips[i]</li>
+                                }
+
+                            
+                             
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="emergency-list">
+
+                                @for (int i = left; i <tips.Length; i++)
+                                {
+                                     <li><i class="bi bi-check-circle"></i> @tips[i]</li>
+                                }
+                               
+                               
+                            </ul>
+                        </div>
+                    </div>
+                </div><!-- End Emergency Tips -->
+
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Emergency Info Section -->

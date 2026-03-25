@@ -1,0 +1,101 @@
+﻿@model ContactPage
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+}
+
+<!-- Contact Section -->
+<section id="contact" class="contact section">
+
+    <div class="container">
+        <div class="contact-wrapper">
+            <div class="contact-info-panel">
+                <div class="contact-info-header">
+                    <h3>@Model.Title</h3>
+                    <p>@Model.Description</p>
+                </div>
+
+                <div class="contact-info-cards">
+                    <div class="info-card">
+                        <div class="icon-container">
+                            <i class="bi bi-pin-map-fill"></i>
+                        </div>
+                        <div class="card-content">
+                            <h4>Our Location</h4>
+                            <p>@Model.Address</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-container">
+                            <i class="bi bi-envelope-open"></i>
+                        </div>
+                        <div class="card-content">
+                            <h4>Email Us</h4>
+                            <p>@Model.Email</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-container">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div class="card-content">
+                            <h4>Call Us</h4>
+                            <p>@Model.Phone</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon-container">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="card-content">
+                            <h4>Working Hours</h4>
+                            <p>@Model.WorkingHours</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="contact-form-panel">
+                <div class="map-container">
+                    @Html.Raw(Model.MapEmbedUrl)
+                </div>
+
+                <div class="form-container">
+                    <h3>@Model.FormTitle</h3>
+                    <p>@Model.FormDescription</p>
+
+                    <form asp-controller="Home" asp-action="SendMessage" method="post" enctype="multipart/form-data">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="nameInput" name="name" placeholder="Full Name" required="">
+                            <label for="nameInput">Full Name</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="emailInput" name="email" placeholder="Email Address" required="">
+                            <label for="emailInput">Email Address</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="subjectInput" name="subject" placeholder="Subject" required="">
+                            <label for="subjectInput">Subject</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="messageInput" name="message" rows="5" placeholder="Your Message" style="height: 150px" required=""></textarea>
+                            <label for="messageInput">Your Message</label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn-submit">@Model.FormButtonTitle<i class="bi bi-send-fill ms-2"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- /Contact Section -->

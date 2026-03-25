@@ -1,0 +1,139 @@
+﻿@model Department
+
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+
+}
+
+<!-- Department Details Section -->
+<section id="department-details" class="department-details section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            <div class="col-lg-8 mx-auto text-center intro" data-aos="fade-up" data-aos-delay="200">
+                <h2>@Model.Title</h2>
+                <div class="divider mx-auto"></div>
+                <p class="lead">@Model.Description</p>
+            </div>
+        </div>
+
+        <div class="department-overview mt-5">
+            <div class="row gy-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300">
+                    <div class="department-image">
+                        <img src="@Model.ImageUrl" alt="@Model.ImageAlt" class="img-fluid rounded-lg">
+
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="department-services">
+                        <div class="service-card">
+                            <div class="icon"><i class="bi @(Model.DepartmentDetail?.Service1IconClass)"></i></div>
+                            <div class="content">
+                                <h4>@Model.DepartmentDetail?.Service1Title</h4>
+                                <p>@Model.DepartmentDetail?.Service1Description</p>
+                            </div>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="icon"><i class="bi @(Model.DepartmentDetail?.Service2IconClass)"></i></div>
+                            <div class="content">
+                                <h4>@Model.DepartmentDetail?.Service2Title</h4>
+                                <p>@Model.DepartmentDetail?.Service2Description</p>
+                            </div>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="icon"><i class="bi @(Model.DepartmentDetail?.Service3IconClass)"></i></div>
+                            <div class="content">
+                                <h4>@Model.DepartmentDetail?.Service3Title</h4>
+                                <p>@Model.DepartmentDetail?.Service3Description</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="department-stats" data-aos="fade-up" data-aos-delay="400">
+            <div class="row gy-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="number purecounter" data-purecounter-start="0"
+                             data-purecounter-end="@Model.DepartmentDetail?.PatientCount" data-purecounter-duration="2">
+                            0
+                        </div>
+                        <p>@Model.DepartmentDetail?.PatientTitle</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="number purecounter" data-purecounter-start="0"
+                             data-purecounter-end="@Model.DepartmentDetail?.DoctorCount" data-purecounter-duration="2">
+                            0
+                        </div>
+                        <p>@Model.DepartmentDetail?.DoctorTitle</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="number purecounter" data-purecounter-start="0"
+                             data-purecounter-end="@Model.DepartmentDetail?.SuccessRate" data-purecounter-duration="2">
+                            0
+                        </div>
+                        <p>@Model.DepartmentDetail?.SuccessTitle</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="number purecounter" data-purecounter-start="0"
+                             data-purecounter-end="@Model.DepartmentDetail?.ServiceCount" data-purecounter-duration="2">
+                            0
+                        </div>
+                        <p>@Model.DepartmentDetail?.ServiceTitle</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-services mt-5" data-aos="fade-up" data-aos-delay="500">
+            <div class="row gy-4">
+                <div class="col-lg-5" data-aos="fade-right" data-aos-delay="600">
+                    <p>@Model.DepartmentDetail?.ServicesDescription</p>
+                    <ul class="service-list">
+                        @{
+                            string[] services = Model.DepartmentDetail?.Services?.Split(",") ?? new string[0];
+                        }
+                        @foreach (var item in services)
+                        {
+                            <li><i class="bi bi-check-circle-fill"></i> @item</li>
+
+                        }
+                    </ul>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left" data-aos-delay="600">
+                    <div class="cta-wrapper">
+                        <div class="cta-content">
+                            <h3>@Model.DepartmentDetail?.AppointmentTitle</h3>
+                            <p>@Model.DepartmentDetail?.AppointmentDescription</p>
+                            <div class="cta-buttons">
+                                <a asp-controller="Home" asp-action="Appointment" class="btn btn-primary">@Model.DepartmentDetail?.AppointmentButtonTitle</a>
+
+                                <a href="@Model.DepartmentDetail?.RightButtonUrl" class="btn btn-outline">@Model.DepartmentDetail?.RightButtonTitle</a>
+                            </div>
+                        </div>
+                        <div class="cta-image">
+                            <img src="@Model.DepartmentDetail?.AppointmentImageUrl" alt="@Model.DepartmentDetail?.AppointmentImageAlt" class="img-fluid rounded-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Department Details Section -->

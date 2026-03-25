@@ -1,0 +1,51 @@
+﻿@model ServicePage
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Hizmetlerimiz Sayfası</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Title"></label>
+                    <input type="text" class="form-control" asp-for="Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Description"></label>
+                    <textarea asp-for="Description" readonly class="form-control"></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="IconClass"></label>
+                    <input type="text" class="form-control" asp-for="IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="LeftButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="LeftButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="LeftButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="LeftButtonUrl" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="RightButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="RightButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="RightButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="RightButtonUrl" readonly>
+                </div>
+
+
+
+                <a class="btn btn-primary" asp-action="Edit">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

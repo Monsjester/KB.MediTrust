@@ -1,0 +1,86 @@
+﻿@model Appointment
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Randevu Sayfası</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Title"></label>
+                    <input type="text" class="form-control" asp-for="Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Description"></label>
+                    <textarea asp-for="Description" readonly class="form-control"></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info1Title"></label>
+                    <input type="text" class="form-control" asp-for="Info1Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info1IconClass"></label>
+                    <input type="text" class="form-control" asp-for="Info1IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info1Description"></label>
+                    <input type="text" class="form-control" asp-for="Info1Description" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info2Title"></label>
+                    <input type="text" class="form-control" asp-for="Info2Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info2IconClass"></label>
+                    <input type="text" class="form-control" asp-for="Info2IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info2Description"></label>
+                    <input type="text" class="form-control" asp-for="Info2Description" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info3Title"></label>
+                    <input type="text" class="form-control" asp-for="Info3Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info3IconClass"></label>
+                    <input type="text" class="form-control" asp-for="Info3IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Info3Description"></label>
+                    <input type="text" class="form-control" asp-for="Info3Description" readonly>
+                </div>
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="HotlineTitle"></label>
+                    <input type="text" class="form-control" asp-for="HotlineTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="HotlineDescription"></label>
+                    <input type="text" class="form-control" asp-for="HotlineDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="FormButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="FormButtonTitle" readonly>
+                </div>
+
+
+                <a class="btn btn-primary" asp-action="Edit">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+﻿@model FaqVM
+
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+}
+
+<!-- Faq Section -->
+<section id="faq" class="faq section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+            <div class="col-lg-6" data-aos="zoom-out" data-aos-delay="200">
+                <div class="faq-contact-card">
+                    <div class="card-icon">
+                        @* <i class="bi bi-question-circle"></i> *@
+                        <i class="bi @(Model.Page?.IconClass)"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>@Model.Page?.Title</h3>
+                        <p>@Model.Page?.Description</p>
+                        <div class="contact-options">
+                            <a href="mailto:@(Model.Page?.Email)" class="contact-option">
+                                <i class="bi bi-envelope"></i>
+                                <span>@Model.Page?.EmailTitle</span>
+                            </a>
+
+                            <a href="tel:@(Model.Page?.Phone)" class="contact-option">
+                                <i class="bi bi-telephone"></i>
+                                <span>@Model.Page?.PhoneTitle</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="faq-accordion">
+
+                    @{
+                        bool isFirst = true;
+                    }
+
+                    @foreach (var item in Model.Faqs)
+                    {
+                        <div class="faq-item @(isFirst ? "faq-active" : "")">
+                            <div class="faq-header">
+                                <h3>@item.Question</h3>
+                                <i class="bi bi-chevron-down faq-toggle"></i>
+                            </div>
+                            <div class="faq-content">
+                                <p>
+                                   @item.Answer
+                                </p>
+                            </div>
+                        </div>
+
+                        isFirst = false;
+                    }
+
+
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Faq Section -->

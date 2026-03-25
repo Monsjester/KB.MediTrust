@@ -1,0 +1,26 @@
+﻿@using KB.MediTrust.Utils
+@{
+    string controllerDisplayName = DisplayNameHelper.GetControllerDisplayName(ViewContext);
+    string actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+
+    // string controllerDescription = DisplayNameHelper.GetControllerDescription(ViewContext);
+    string actionDescription = DisplayNameHelper.GetActionDescription(ViewContext);
+}
+
+<!-- Page Title -->
+<div class="page-title">
+    <div class="breadcrumbs">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house"></i> @controllerDisplayName</a></li>
+                <li class="breadcrumb-item active current">@actionDisplayName</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="title-wrapper">
+        <h1>@actionDisplayName</h1>
+        <p>@actionDescription</p>
+    </div>
+</div><!-- End Page Title -->

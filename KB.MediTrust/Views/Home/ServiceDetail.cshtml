@@ -1,0 +1,131 @@
+﻿@model Service
+
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+}
+
+<!-- Service Details 2 Section -->
+<section id="service-details-2" class="service-details-2 section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-5">
+
+            <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="service-image">
+                    <img src="@Model.ServiceDetail?.ImageUrl" alt="@Model.Title" class="img-fluid">
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                <div class="service-content">
+                    <h2>@Model.ServiceDetail?.Title</h2>
+
+
+                    <p>@Model.ServiceDetail?.Description</p>
+
+                    <div class="service-features">
+                        <h4>@Model.ServiceDetail?.IncludesTitle</h4>
+
+                        @{
+                            string[] includes = Model.ServiceDetail?.Includes?.Split("#") ?? new string[0];
+                        }
+
+                        <ul>
+                            @foreach (var item in includes.Where(x => !string.IsNullOrWhiteSpace(x)).ToList())
+                            {
+                                <li><i class="bi bi-check-circle"></i>@item</li>
+                            }
+                        </ul>
+                    </div>
+
+                    <div class="service-actions">
+                        <a href="@Model.ServiceDetail?.IncludesLeftButtonUrl" class="btn-primary">@Model.ServiceDetail?.IncludesLeftButtonTitle</a>
+
+                        <a href="@Model.ServiceDetail?.IncludesRightButtonUrl" class="btn-secondary">@Model.ServiceDetail?.IncludesRightButtonTitle</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-5">
+
+            @{
+                short aosDelay = 100;
+            }
+
+            @foreach (var item in Model.Cards)
+            {
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="@aosDelay">
+                    <div class="service-card">
+                        <div class="card-icon">
+                            <i class="bi @(item.IconClass)"></i>
+                        </div>
+                        <h4>@item.Title</h4>
+                        <p>@item.Description</p>
+                        <a href="@item.ButtonUrl" class="card-link">
+                            <span>@item.ButtonTitle</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                aosDelay += 100;
+            }
+
+        </div>
+
+        <div class="row mt-5">
+
+            <div class="col-lg-8" data-aos="fade-right" data-aos-delay="100">
+                <div class="booking-section">
+                    <h3>@Model.ServiceDetail?.AppointmentTitle</h3>
+                    <p>@Model.ServiceDetail?.AppointmentDescription</p>
+
+                    <div class="availability-info">
+                        <div class="info-item">
+                            <i class="bi bi-clock"></i>
+                            <div>
+                                <strong>Office Hours</strong>
+                                <span>@Model.ServiceDetail?.AppointmentHours</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <strong>Emergency Line</strong>
+                                <span>@Model.ServiceDetail?.AppointmentPhone</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <strong>Location</strong>
+                                <span>@Model.ServiceDetail?.AppointmentLocation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
+                <div class="appointment-card">
+                    <h4>@Model.ServiceDetail?.BookingTitle</h4>
+                    <p>@Model.ServiceDetail?.BookingDescription</p>
+                    <a href="@Model.ServiceDetail?.BookingButtonUrl" class="btn-appointment">@Model.ServiceDetail?.BookingButtonTitle</a>
+                    <div class="contact-alternative">
+                        <span>@Model.ServiceDetail?.BookingContactTitle</span>
+                        <a href="tel:@(Model.ServiceDetail?.BookingContactPhone)">
+                            @Model.ServiceDetail?.BookingContactPhone</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section><!-- /Service Details 2 Section -->

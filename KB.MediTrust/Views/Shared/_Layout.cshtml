@@ -1,0 +1,35 @@
+﻿@{
+    // string? areaName = this.ViewContext.RouteData.Values["area"]?.ToString();
+    // string? controllerName = this.ViewContext.RouteData.Values["controller"]?.ToString();
+    string? actionName = this.ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <partial name="_Head" />
+</head>
+<body class="index-page">
+    <partial name="_Header" />
+
+    <main class="main">
+        @if (actionName != "Index")
+        {
+            <partial name="_PageTitle" />
+        }
+
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <partial name="_Scripts" />
+</body>
+</html>

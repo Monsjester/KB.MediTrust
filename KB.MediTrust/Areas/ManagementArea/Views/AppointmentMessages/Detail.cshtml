@@ -1,0 +1,73 @@
+﻿@model AppointmentMessage
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Mesaj Detayı</h5>
+            </div>
+            <div class="card-body">
+
+                <div class="table-responsive text-nowrap">
+                    <table class="table table-striped">
+                        <tbody class="table-border-bottom-0">
+                            <tr>
+                                <td>Ad Soyad</td>
+                                <td>@Model.FullName</td>
+                            </tr>
+
+                            <tr>
+                                <td>Telefon Numarası</td>
+                                <td>@Model.PhoneNumber</td>
+                            </tr>
+
+                            <tr>
+                                <td>EPosta Adresi</td>
+                                <td>@Model.EmailAddress</td>
+                            </tr>
+
+                            <tr>
+                                <td>Randevu Durumu</td>
+                                <td>
+                                    @if (Model.IsActive)
+                                    {
+                                        <span class="badge bg-label-success me-1">Aktif</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-label-danger me-1">İptal</span>
+                                    }
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Randevu Tarihi</td>
+                                <td>@Model.BookingDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+
+                            <tr>
+                                <td>Departman</td>
+                                <td>@ViewBag.Department</td>
+                            </tr>
+
+                            <tr>
+                                <td>Doktor</td>
+                                <td>@ViewBag.Doctor</td>
+                            </tr>
+
+                            <tr>
+                                <td>Mesaj</td>
+                                <td>@Model.Message</td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <a class="btn btn-secondary mt-2" asp-action="Index">Geri</a>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+﻿@model AppointmentProcessItem
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Randvu Süreci Düzenle</h5>
+            </div>
+            <div class="card-body">
+
+                <form asp-action="Edit" enctype="multipart/form-data" method="post">
+
+                    @Html.HiddenFor(x=>x.Id)
+                    @Html.HiddenFor(x=>x.PageId)
+
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-6">
+                        <label asp-for="ItemOrder" class="form-label"></label>
+                        <input asp-for="ItemOrder" class="form-control" type="number" />
+                        <span asp-validation-for="ItemOrder" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="IconClass" class="form-label"></label>
+                        <input asp-for="IconClass" class="form-control" type="text" />
+                        <span asp-validation-for="IconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control" type="text" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label asp-for="Description" class="form-label"></label>
+                        <input asp-for="Description" class="form-control" type="text" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+                        <button type="submit" class="btn btn-primary" style="float:right;">Kaydet</button>
+                    </div>
+
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

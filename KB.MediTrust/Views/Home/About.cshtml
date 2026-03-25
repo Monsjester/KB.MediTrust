@@ -1,0 +1,98 @@
+﻿@model AboutPage
+
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+
+    List<Certification>? certs = ViewBag.Cert as List<Certification> ?? new List<Certification>();
+
+}
+
+
+
+<!-- About Section -->
+<section id="about" class="about section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            <div class="col-lg-6">
+                <div class="content">
+                    <h2>@Model.Title</h2>
+                    <p>
+                        @Model.Description
+                    </p>
+
+                    <div class="stats-container" data-aos="fade-up" data-aos-delay="200">
+                        <div class="row gy-4">
+                            <div class="col-sm-6 col-lg-12 col-xl-6">
+                                <div class="stat-item">
+                                    <div class="stat-number">
+                                        <span data-purecounter-start="0"
+                                              data-purecounter-end="@Model.ExperienceCount" data-purecounter-duration="1" class="purecounter"></span>+
+                                    </div>
+                                    <div class="stat-label">@Model.ExperienceTitle</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-12 col-xl-6">
+                                <div class="stat-item">
+                                    <div class="stat-number">
+                                        <span data-purecounter-start="0"
+                                              data-purecounter-end="@Model.PatientsCount" data-purecounter-duration="2" class="purecounter"></span>+
+                                    </div>
+                                    <div class="stat-label">@Model.PatientsTitle</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
+                        <a href="@Model.LeftButtonUrl" class="btn-primary">@Model.LeftButtonTitle</a>
+                        <a href="@Model.RightButtonUrl" class="btn-secondary">@Model.RightButtonTitle</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="image-section" data-aos="fade-left" data-aos-delay="200">
+                    <div class="main-image">
+                        <img src="@Model.MainImageUrl" alt="@Model.MainImageAlt" class="img-fluid">
+                    </div>
+                    <div class="image-grid">
+                        <div class="grid-item">
+                            <img src="@Model.LeftImageUrl" alt="@Model.LeftImageAlt" class="img-fluid">
+                        </div>
+                        <div class="grid-item">
+                            <img src="@Model.RightImageUrl" alt="@Model.RightImageAlt" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="certifications-section" data-aos="fade-up" data-aos-delay="400">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-header">
+                        <h3>@Model.CertificationTitle</h3>
+                        <p>@Model.CertificationDescription</p>
+                    </div>
+                    <div class="certifications-grid">
+                        @foreach (var item in certs)
+                        {
+                            <div class="certification-item">
+                                <img src="@item.ImageUrl" alt="@item.ImageAlt" class="img-fluid">
+                            </div>
+
+                        }
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /About Section -->

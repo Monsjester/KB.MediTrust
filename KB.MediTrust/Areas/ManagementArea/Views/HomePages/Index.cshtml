@@ -1,0 +1,429 @@
+﻿@model HomePage
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Anasayfa</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerUpperTitle"></label>
+                    <input type="text" class="form-control" asp-for="BannerUpperTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerTitle"></label>
+                    <input type="text" class="form-control" asp-for="BannerTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerDescription"></label>
+                    <input type="text" class="form-control" asp-for="BannerDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerLeftButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="BannerLeftButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerLeftButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="BannerLeftButtonUrl" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerRightButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="BannerRightButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerRightButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="BannerRightButtonUrl" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerEmergencyLineTitle"></label>
+                    <input type="text" class="form-control" asp-for="BannerEmergencyLineTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerEmergencyLinePhone"></label>
+                    <input type="text" class="form-control" asp-for="BannerEmergencyLinePhone" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerEmergencyLineIconClass"></label>
+                    <input type="text" class="form-control" asp-for="BannerEmergencyLineIconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerWorkingHoursTitle"></label>
+                    <input type="text" class="form-control" asp-for="BannerWorkingHoursTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerWorkingHoursDescription"></label>
+                    <input type="text" class="form-control" asp-for="BannerWorkingHoursDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerWorkingHoursIconClass"></label>
+                    <input type="text" class="form-control" asp-for="BannerWorkingHoursIconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature1IconClass"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature1IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature1Title"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature1Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature1Description"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature1Description" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature2IconClass"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature2IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature2Title"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature2Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature2Description"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature2Description" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature3IconClass"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature3IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature3Title"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature3Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerFeature3Description"></label>
+                    <input type="text" class="form-control" asp-for="BannerFeature3Description" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="BannerImageUrl"></label>
+                    <img src="@Model.BannerImageUrl" width="150" />
+                </div>
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutTitle"></label>
+                    <input type="text" class="form-control" asp-for="AboutTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutDescription"></label>
+                   <textarea readonly class="form-control" asp-for="AboutDescription"></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutImageUrl"></label>
+                    <img src="@Model.AboutImageUrl" width="150" />
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutLeftCardTitle"></label>
+                    <input type="text" class="form-control" asp-for="AboutLeftCardTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutLeftCardDescription"></label>
+                    <input type="text" class="form-control" asp-for="AboutLeftCardDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutLeftCardIconClass"></label>
+                    <input type="text" class="form-control" asp-for="AboutLeftCardIconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutRightCardTitle"></label>
+                    <input type="text" class="form-control" asp-for="AboutRightCardTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutRightCardDescription"></label>
+                    <input type="text" class="form-control" asp-for="AboutRightCardDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutRightCardIconClass"></label>
+                    <input type="text" class="form-control" asp-for="AboutRightCardIconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutLeftButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="AboutLeftButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutLeftButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="AboutLeftButtonUrl" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutRightButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="AboutRightButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutRightButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="AboutRightButtonUrl" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutExperienceTitle"></label>
+                    <input type="text" class="form-control" asp-for="AboutExperienceTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AboutExperienceYear"></label>
+                    <input type="text" class="form-control" asp-for="AboutExperienceYear" readonly>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="AccreditionTitle"></label>
+                    <input type="text" class="form-control" asp-for="AccreditionTitle" readonly>
+                </div>
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="DepartmentsTitle"></label>
+                    <input type="text" class="form-control" asp-for="DepartmentsTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="DepartmentsDescription"></label>
+                    <input type="text" class="form-control" asp-for="DepartmentsDescription" readonly>
+                </div>
+
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ServicesTitle"></label>
+                    <input type="text" class="form-control" asp-for="ServicesTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ServicesDescription"></label>
+                    <input type="text" class="form-control" asp-for="ServicesDescription" readonly>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="DoctorsTitle"></label>
+                    <input type="text" class="form-control" asp-for="DoctorsTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="DoctorsDescription"></label>
+                    <input type="text" class="form-control" asp-for="DoctorsDescription" readonly>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="CATitle"></label>
+                    <input type="text" class="form-control" asp-for="CATitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="CADescription"></label>
+                   <textarea readonly class="form-control" asp-for="CADescription"></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="CALeftButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="CALeftButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="CALeftButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="CALeftButtonUrl" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="CARightButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="CARightButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="CARightButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="CARightButtonUrl" readonly>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ELTitle"></label>
+                    <input type="text" class="form-control" asp-for="ELTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ELDescription"></label>
+                    <input type="text" class="form-control" asp-for="ELDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ELIconClass"></label>
+                    <input type="text" class="form-control" asp-for="ELIconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ELButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="ELButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="ELButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="ELButtonUrl" readonly>
+                </div>
+
+
+
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyTitle"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyDescription"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyAlertTitle"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyAlertTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyAlertDescription"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyAlertDescription" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyAlertIconClass"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyAlertIconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyAlertButtonTitle"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyAlertButtonTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyAlertButtonUrl"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyAlertButtonUrl" readonly>
+                </div>
+
+
+
+
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyQuickActionsTitle"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyQuickActionsTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyTipsTitle"></label>
+                    <input type="text" class="form-control" asp-for="EmergencyTipsTitle" readonly>
+                </div>
+
+
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmergencyTips"></label>
+                   <textarea asp-for="EmergencyTips" readonly class="form-control"></textarea>
+                </div>
+
+
+
+                <a class="btn btn-primary" asp-action="Edit">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

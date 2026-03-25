@@ -1,0 +1,509 @@
+﻿@model HomePage
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Anasayfa</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="Edit" enctype="multipart/form-data">
+
+                    @Html.HiddenFor(x => x.Id)
+                    @Html.HiddenFor(x => x.BannerImageUrl)
+                    @Html.HiddenFor(x => x.AboutImageUrl)
+
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerUpperTitle"></label>
+                        <input type="text" class="form-control" asp-for="BannerUpperTitle">
+                        <span asp-validation-for="BannerUpperTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerTitle"></label>
+                        <input type="text" class="form-control" asp-for="BannerTitle">
+                        <span asp-validation-for="BannerTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerDescription"></label>
+                        <input type="text" class="form-control" asp-for="BannerDescription">
+                        <span asp-validation-for="BannerDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerLeftButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="BannerLeftButtonTitle">
+                        <span asp-validation-for="BannerLeftButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerLeftButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="BannerLeftButtonUrl">
+                        <span asp-validation-for="BannerLeftButtonUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerRightButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="BannerRightButtonTitle">
+                        <span asp-validation-for="BannerRightButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerRightButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="BannerRightButtonUrl">
+                        <span asp-validation-for="BannerRightButtonUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerEmergencyLineTitle"></label>
+                        <input type="text" class="form-control" asp-for="BannerEmergencyLineTitle">
+                        <span asp-validation-for="BannerEmergencyLineTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerEmergencyLinePhone"></label>
+                        <input type="text" class="form-control" asp-for="BannerEmergencyLinePhone">
+                        <span asp-validation-for="BannerEmergencyLinePhone" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerEmergencyLineIconClass"></label>
+                        <input type="text" class="form-control" asp-for="BannerEmergencyLineIconClass">
+                        <span asp-validation-for="BannerEmergencyLineIconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerWorkingHoursTitle"></label>
+                        <input type="text" class="form-control" asp-for="BannerWorkingHoursTitle">
+                        <span asp-validation-for="BannerWorkingHoursTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerWorkingHoursDescription"></label>
+                        <input type="text" class="form-control" asp-for="BannerWorkingHoursDescription">
+                        <span asp-validation-for="BannerWorkingHoursDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerWorkingHoursIconClass"></label>
+                        <input type="text" class="form-control" asp-for="BannerWorkingHoursIconClass">
+                        <span asp-validation-for="BannerWorkingHoursIconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature1IconClass"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature1IconClass">
+                        <span asp-validation-for="BannerFeature1IconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature1Title"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature1Title">
+                        <span asp-validation-for="BannerFeature1Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature1Description"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature1Description">
+                        <span asp-validation-for="BannerFeature1Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature2IconClass"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature2IconClass">
+                        <span asp-validation-for="BannerFeature2IconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature2Title"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature2Title">
+                        <span asp-validation-for="BannerFeature2Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature2Description"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature2Description">
+                        <span asp-validation-for="BannerFeature2Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature3IconClass"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature3IconClass">
+                        <span asp-validation-for="BannerFeature3IconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature3Title"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature3Title">
+                        <span asp-validation-for="BannerFeature3Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerFeature3Description"></label>
+                        <input type="text" class="form-control" asp-for="BannerFeature3Description">
+                        <span asp-validation-for="BannerFeature3Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="BannerImageUrl"></label>
+                       
+                        <input type="file" class="form-control" name="bannerImg" id="bannerImg" accept=".png,.jpg,.jpeg" />
+
+                        <span asp-validation-for="BannerImageUrl" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutTitle"></label>
+                        <input type="text" class="form-control" asp-for="AboutTitle">
+                        <span asp-validation-for="AboutTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutDescription"></label>
+                        <textarea class="form-control" asp-for="AboutDescription"></textarea>
+                        <span asp-validation-for="AboutDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutImageUrl"></label>
+                        
+                        <input type="file" class="form-control" name="aboutImg" id="aboutImg" accept=".png,.jpg,.jpeg" />
+
+                        <span asp-validation-for="AboutImageUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutLeftCardTitle"></label>
+                        <input type="text" class="form-control" asp-for="AboutLeftCardTitle">
+                        <span asp-validation-for="AboutLeftCardTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutLeftCardDescription"></label>
+                        <input type="text" class="form-control" asp-for="AboutLeftCardDescription">
+                        <span asp-validation-for="AboutLeftCardDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutLeftCardIconClass"></label>
+                        <input type="text" class="form-control" asp-for="AboutLeftCardIconClass">
+                        <span asp-validation-for="AboutLeftCardIconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutRightCardTitle"></label>
+                        <input type="text" class="form-control" asp-for="AboutRightCardTitle">
+                        <span asp-validation-for="AboutRightCardTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutRightCardDescription"></label>
+                        <input type="text" class="form-control" asp-for="AboutRightCardDescription">
+                        <span asp-validation-for="AboutRightCardDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutRightCardIconClass"></label>
+                        <input type="text" class="form-control" asp-for="AboutRightCardIconClass">
+                        <span asp-validation-for="AboutRightCardIconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutLeftButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="AboutLeftButtonTitle">
+                        <span asp-validation-for="AboutLeftButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutLeftButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="AboutLeftButtonUrl">
+                        <span asp-validation-for="AboutLeftButtonUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutRightButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="AboutRightButtonTitle">
+                        <span asp-validation-for="AboutRightButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutRightButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="AboutRightButtonUrl">
+                        <span asp-validation-for="AboutRightButtonUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutExperienceTitle"></label>
+                        <input type="text" class="form-control" asp-for="AboutExperienceTitle">
+                        <span asp-validation-for="AboutExperienceTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AboutExperienceYear"></label>
+                        <input type="text" class="form-control" asp-for="AboutExperienceYear">
+                        <span asp-validation-for="AboutExperienceYear" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="AccreditionTitle"></label>
+                        <input type="text" class="form-control" asp-for="AccreditionTitle">
+                        <span asp-validation-for="AccreditionTitle" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="DepartmentsTitle"></label>
+                        <input type="text" class="form-control" asp-for="DepartmentsTitle">
+                        <span asp-validation-for="DepartmentsTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="DepartmentsDescription"></label>
+                        <input type="text" class="form-control" asp-for="DepartmentsDescription">
+                        <span asp-validation-for="DepartmentsDescription" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ServicesTitle"></label>
+                        <input type="text" class="form-control" asp-for="ServicesTitle">
+                        <span asp-validation-for="ServicesTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ServicesDescription"></label>
+                        <input type="text" class="form-control" asp-for="ServicesDescription">
+                        <span asp-validation-for="ServicesDescription" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="DoctorsTitle"></label>
+                        <input type="text" class="form-control" asp-for="DoctorsTitle">
+                        <span asp-validation-for="DoctorsTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="DoctorsDescription"></label>
+                        <input type="text" class="form-control" asp-for="DoctorsDescription">
+                        <span asp-validation-for="DoctorsDescription" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="CATitle"></label>
+                        <input type="text" class="form-control" asp-for="CATitle">
+                        <span asp-validation-for="CATitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="CADescription"></label>
+                        <textarea class="form-control" asp-for="CADescription"></textarea>
+                        <span asp-validation-for="CADescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="CALeftButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="CALeftButtonTitle">
+                        <span asp-validation-for="CALeftButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="CALeftButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="CALeftButtonUrl">
+                        <span asp-validation-for="CALeftButtonUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="CARightButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="CARightButtonTitle">
+                        <span asp-validation-for="CARightButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="CARightButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="CARightButtonUrl">
+                        <span asp-validation-for="CARightButtonUrl" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ELTitle"></label>
+                        <input type="text" class="form-control" asp-for="ELTitle">
+                        <span asp-validation-for="ELTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ELDescription"></label>
+                        <input type="text" class="form-control" asp-for="ELDescription">
+                        <span asp-validation-for="ELDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ELIconClass"></label>
+                        <input type="text" class="form-control" asp-for="ELIconClass">
+                        <span asp-validation-for="ELIconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ELButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="ELButtonTitle">
+                        <span asp-validation-for="ELButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="ELButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="ELButtonUrl">
+                        <span asp-validation-for="ELButtonUrl" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyTitle"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyTitle">
+                        <span asp-validation-for="EmergencyTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyDescription"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyDescription">
+                        <span asp-validation-for="EmergencyDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyAlertTitle"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyAlertTitle">
+                        <span asp-validation-for="EmergencyAlertTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyAlertDescription"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyAlertDescription">
+                        <span asp-validation-for="EmergencyAlertDescription" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyAlertIconClass"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyAlertIconClass">
+                        <span asp-validation-for="EmergencyAlertIconClass" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyAlertButtonTitle"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyAlertButtonTitle">
+                        <span asp-validation-for="EmergencyAlertButtonTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyAlertButtonUrl"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyAlertButtonUrl">
+                        <span asp-validation-for="EmergencyAlertButtonUrl" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyQuickActionsTitle"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyQuickActionsTitle">
+                        <span asp-validation-for="EmergencyQuickActionsTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyTipsTitle"></label>
+                        <input type="text" class="form-control" asp-for="EmergencyTipsTitle">
+                        <span asp-validation-for="EmergencyTipsTitle" class="text-danger"></span>
+                    </div>
+
+
+
+                    <div class="mb-6">
+                        <label class="form-label" asp-for="EmergencyTips"></label>
+                        <textarea asp-for="EmergencyTips" class="form-control"></textarea>
+                        <span asp-validation-for="EmergencyTips" class="text-danger"></span>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

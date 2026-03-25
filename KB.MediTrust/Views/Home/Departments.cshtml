@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Department>
+
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+
+}
+
+<!-- Departments Section -->
+<section id="departments" class="departments section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            @foreach (var item in Model)
+            {
+
+                <!-- First Column with 2 departments -->
+                <div class="col-lg-4">
+                    <div class="department-card">
+                        <div class="department-header">
+                            <div class="department-icon">
+                                <i class="bi @(item.IconClass)"></i>
+                            </div>
+                            <h3>@item.Title</h3>
+                            <p class="department-subtitle">@item.Subtitle</p>
+                        </div>
+                        <div class="department-image-wrapper">
+                            <img src="@item.ImageUrl" alt="@item.ImageAlt" class="img-fluid" loading="lazy">
+                        </div>
+                        <div class="department-content">
+                            <p>@item.Description</p>
+                            @* <a asp-controller="Home" asp-action="DepartmentDetail" asp-route-id="@item.Id" class="department-link">@item.ButtonTitle</a> *@
+                            <a asp-route="department-detail" asp-route-id="@item.Id" class="department-link">@item.ButtonTitle</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- End First Column -->
+            }
+
+        </div>
+
+    </div>
+
+</section><!-- /Departments Section -->

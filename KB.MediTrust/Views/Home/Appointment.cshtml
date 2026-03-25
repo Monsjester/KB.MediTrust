@@ -1,0 +1,138 @@
+﻿@model Appointment
+@using KB.MediTrust.Utils
+@{
+    var actionDisplayName = DisplayNameHelper.GetActionDisplayName(ViewContext);
+    ViewData["Title"] = actionDisplayName;
+}
+
+ <!-- Appointmnet Section -->
+<section id="appointmnet" class="appointmnet section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+            <!-- Appointment Info -->
+            <div class="col-lg-6">
+                <div class="appointment-info">
+                    <h3>@Model.Title</h3>
+                    <p class="mb-4">@Model.Description</p>
+
+                    <div class="info-items">
+                        <div class="info-item d-flex align-items-center mb-3" data-aos="fade-up" data-aos-delay="200">
+                            <div class="icon-wrapper me-3">
+                                <i class="bi @(Model.Info1IconClass)"></i>
+                            </div>
+                            <div>
+                                <h5>@Model.Info1Title</h5>
+                                <p class="mb-0">@Model.Info1Description</p>
+                            </div>
+                        </div><!-- End Info Item -->
+
+                        <div class="info-item d-flex align-items-center mb-3" data-aos="fade-up" data-aos-delay="250">
+                            <div class="icon-wrapper me-3">
+                                <i class="bi @(Model.Info2IconClass)"></i>
+                            </div>
+                            <div>
+                                <h5>@Model.Info2Title</h5>
+                                <p class="mb-0">@Model.Info2Description</p>
+                            </div>
+                        </div><!-- End Info Item -->
+
+                        <div class="info-item d-flex align-items-center mb-3" data-aos="fade-up" data-aos-delay="300">
+                            <div class="icon-wrapper me-3">
+                                <i class="bi @(Model.Info3IconClass)"></i>
+                            </div>
+                            <div>
+                                <h5>@Model.Info3Title</h5>
+                                <p class="mb-0">@Model.Info3Description</p>
+                            </div>
+                        </div><!-- End Info Item -->
+                    </div>
+
+                    <div class="emergency-contact mt-4" data-aos="fade-up" data-aos-delay="350">
+                        <div class="emergency-card p-3">
+                            <h6 class="mb-2"><i class="bi bi-telephone-fill me-2"></i>@Model.HotlineTitle</h6>
+                            <p class="mb-0">@Model.HotlineDescription</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- End Appointment Info -->
+            <!-- Appointment Form -->
+            <div class="col-lg-6">
+                <div class="appointment-form-wrapper" data-aos="fade-up" data-aos-delay="200">
+                    <form asp-controller="Home" asp-action="SendAppointment" method="post" class="appointment-form " enctype="multipart/form-data">
+                        <div class="row gy-3">
+
+                            <div class="col-md-6">
+                                <input type="text" name="name" class="form-control" placeholder="Your Full Name" required="">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input type="email" name="email" class="form-control" placeholder="Your Email" required="">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input type="tel" name="phone" class="form-control" placeholder="Your Phone Number" required="">
+                            </div>
+
+                            <div class="col-md-6">
+                                <select name="department" class="form-select" required="" asp-items="(SelectList)ViewBag.Dep">
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <input type="date" name="date" class="form-control" required="">
+                            </div>
+
+                            <div class="col-md-6">
+                                <select name="doctor" class="form-select" required="" asp-items="(SelectList)ViewBag.Doctors">
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <textarea class="form-control" name="message" rows="5" placeholder="Please describe your symptoms or reason for visit (optional)"></textarea>
+                            </div>
+
+                            <div class="col-12">
+
+                                <button type="submit" class="btn btn-appointment w-100">
+                                    <i class="bi bi-calendar-plus me-2"></i>@Model.FormButtonTitle
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div><!-- End Appointment Form -->
+
+        </div>
+
+        <!-- Process Steps -->
+        <div class="process-steps mt-5" data-aos="fade-up" data-aos-delay="300">
+            <div class="row text-center gy-4">
+            
+                @foreach(var item in Model.ProcessItems.OrderBy(x=>x.ItemOrder))
+                {
+                    <div class="col-lg-3 col-md-6">
+                        <div class="step-item">
+                            <div class="step-number">@item.ItemOrder</div>
+                            <div class="step-icon">
+                                <i class="bi @(item.IconClass)"></i>
+                            </div>
+                            <h5>@item.Title</h5>
+                            <p>@item.Description</p>
+                        </div>
+                    </div>
+                
+                    <!-- End Step -->
+                }
+                
+
+            </div>
+        </div><!-- End Process Steps -->
+
+    </div>
+
+</section><!-- /Appointmnet Section -->

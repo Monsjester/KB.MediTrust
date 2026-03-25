@@ -1,0 +1,51 @@
+﻿@model FaqPage
+
+<div class="row mb-6 gy-6">
+    <div class="col-xl">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">SSS Sayfası</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Title"></label>
+                    <input type="text" class="form-control" asp-for="Title" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Description"></label>
+                    <textarea asp-for="Description" readonly class="form-control"></textarea>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="IconClass"></label>
+                    <input type="text" class="form-control" asp-for="IconClass" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Email"></label>
+                    <input type="text" class="form-control" asp-for="Email" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="EmailTitle"></label>
+                    <input type="text" class="form-control" asp-for="EmailTitle" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="Phone"></label>
+                    <input type="text" class="form-control" asp-for="Phone" readonly>
+                </div>
+
+                <div class="mb-6">
+                    <label class="form-label" asp-for="PhoneTitle"></label>
+                    <input type="text" class="form-control" asp-for="PhoneTitle" readonly>
+                </div>
+
+
+
+                <a class="btn btn-primary" asp-action="Edit">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

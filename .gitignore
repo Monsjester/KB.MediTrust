@@ -1,0 +1,17 @@
+.vs/
+**/bin/
+**/obj/
+
+*.user
+*.suo
+*.cache
+
+appsettings.Development.json
+
+*.bak
+*.mdf
+*.ldf
+*.db
+
+Thumbs.db
+.DS_Store
